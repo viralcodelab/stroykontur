@@ -40,7 +40,11 @@ export default {
       signal: AbortSignal.timeout(10_000)
     });
     const result = await response.json().catch(() => ({}));
-    if (!response.ok || !result.ok) throw new Error('Telegram did not accept the lead notification.');
+    if (!response.ok || !result.ok) {
+      const errorCode = Number.isInteger(result.error_code) ? result.error_code : response.status;
+      const reason = clean(result.description || `HTTP ${response.status}`, 180);
+      throw new Error(`Telegram API rejected the notification (${errorCode}): ${reason}`);
+    }
     console.log('Telegram accepted the lead notification.');
   }
 };
