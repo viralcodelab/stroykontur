@@ -1,0 +1,95 @@
+backend:
+  name: git-gateway
+  branch: main
+
+media_folder: public/cms-media
+public_folder: /cms-media
+
+collections:
+  - name: site
+    label: Содержимое сайта
+    files:
+      - name: content
+        label: Тексты, услуги и проекты
+        file: data/site-content.json
+        format: json
+        fields:
+          - label: Компания
+            name: company
+            widget: object
+            fields:
+              - { label: Название, name: name, widget: string }
+              - { label: Телефон, name: phone, widget: string }
+              - { label: Почта, name: email, widget: string }
+              - { label: Адрес, name: address, widget: string }
+              - { label: Telegram, name: telegram, widget: string, required: false }
+              - { label: WhatsApp, name: whatsapp, widget: string, required: false }
+              - { label: Часы работы, name: workingHours, widget: string }
+              - { label: Реквизиты, name: requisites, widget: text }
+          - label: Первый экран
+            name: hero
+            widget: object
+            fields:
+              - { label: Надзаголовок, name: eyebrow, widget: string }
+              - { label: Заголовок, name: title, widget: string }
+              - { label: Описание, name: description, widget: text }
+              - { label: Фото, name: image, widget: image }
+              - { label: Описание фото, name: imageAlt, widget: string }
+          - label: Преимущества
+            name: benefits
+            widget: list
+            fields:
+              - { label: Заголовок, name: title, widget: string }
+              - { label: Текст, name: text, widget: text }
+          - label: Услуги
+            name: services
+            widget: list
+            fields:
+              - { label: Название, name: title, widget: string }
+              - { label: Описание, name: description, widget: text }
+              - { label: Цена от, name: price, widget: string }
+              - { label: Сроки, name: duration, widget: string }
+              - { label: Фото, name: image, widget: image }
+              - { label: Описание фото, name: alt, widget: string }
+          - label: Выполненные работы
+            name: projects
+            widget: list
+            fields:
+              - { label: Название, name: title, widget: string }
+              - { label: Место, name: location, widget: string }
+              - { label: Год, name: year, widget: string }
+              - { label: Площадь, name: area, widget: string }
+              - { label: Стоимость, name: cost, widget: string }
+              - { label: Описание работ, name: description, widget: text }
+              - { label: Фото, name: image, widget: image }
+              - { label: Описание фото, name: alt, widget: string }
+          - label: О компании
+            name: about
+            widget: object
+            fields:
+              - { label: История компании, name: history, widget: text }
+              - { label: Миссия, name: mission, widget: text }
+              - { label: О команде, name: teamIntro, widget: text }
+          - label: Команда
+            name: team
+            widget: list
+            fields:
+              - { label: Имя, name: name, widget: string }
+              - { label: Должность, name: role, widget: string }
+              - { label: Фото, name: image, widget: image }
+          - label: Лицензии и документы
+            name: licenses
+            widget: list
+            fields:
+              - { label: Название документа, name: name, widget: string }
+              - { label: Сведения, name: details, widget: text }
+              - { label: PDF-файл, name: file, widget: file, required: false, hint: "Загрузите скан документа в формате PDF." }
+          - label: Новости
+            name: news
+            widget: list
+            fields:
+              - { label: Заголовок, name: title, widget: string }
+              - { label: Дата, name: date, widget: string }
+              - { label: Текст, name: summary, widget: text }
+              - { label: Фото, name: image, widget: image }
+          - { label: Адрес для карты, name: mapQuery, widget: string, required: false }

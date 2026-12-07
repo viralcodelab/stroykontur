@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#102b46">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Панель управления — СтройКонтур</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script type="module" src="/admin.js"></script>
+  </head>
+  <body class="admin-page">
+    <main class="admin-shell" id="admin-root">
+      <a class="back-link" href="/">← На сайт</a>
+      <section id="admin-login" class="admin-login" aria-labelledby="login-title">
+        <p class="eyebrow">СтройКонтур</p>
+        <h1 id="login-title">Панель управления</h1>
+        <p class="muted">Войдите, чтобы менять тексты, цены, фотографии и новости.</p>
+        <form id="login-form" class="admin-login-form" action="/api/admin/login" method="post">
+          <label for="admin-password">Пароль администратора</label>
+          <input id="admin-password" name="password" type="password" autocomplete="current-password" required>
+          <button class="button button-primary" type="submit">Войти</button>
+          <p class="form-status" id="login-status" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+      <section id="admin-panel" hidden aria-labelledby="admin-title">
+        <div class="admin-heading">
+          <div><p class="eyebrow">Управление сайтом</p><h1 id="admin-title">Содержимое сайта</h1></div>
+          <div class="admin-heading-actions"><button class="button button-outline" id="logout-button" type="button">Выйти</button></div>
+        </div>
+        <p class="notice-box">Демонстрационные адрес, расценки, новости и объекты замените на реальные данные перед публикацией.</p>
+        <div id="admin-sections"></div>
+        <div class="admin-savebar">
+          <p id="save-status" class="form-status" role="status" aria-live="polite">Изменения сохраняются только после нажатия кнопки.</p>
+          <button class="button button-primary" id="save-button" type="button">Сохранить изменения</button>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
