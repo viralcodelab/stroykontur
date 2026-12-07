@@ -5,7 +5,14 @@ function clean(value, maxLength) {
 export default {
   async formSubmitted(event) {
     const data = event.data || {};
-    if (data['form-name'] !== 'lead') return;
+    const formName = clean(data['form-name'] || data.form_name || data.formName, 100);
+    console.log('Verified form submission received.', {
+      formName: formName || '(not included in event data)',
+      fieldNames: Object.keys(data)
+    });
+    // Netlify may omit its hidden form-name field from verified event data.
+    // This site currently has one lead form, so only skip an explicit other name.
+    if (formName && formName !== 'lead') return;
 
     const name = clean(data.name, 100);
     const phone = clean(data.phone, 40);
@@ -18,6 +25,10 @@ export default {
     if (!token || !chatId) {
       throw new Error('Set TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID in Netlify environment variables.');
     }
+    console.log('Sending Telegram notification.', {
+      tokenConfigured: true,
+      chatIdConfigured: true
+    });
 
     const response = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
       method: 'POST',
@@ -30,5 +41,6 @@ export default {
     });
     const result = await response.json().catch(() => ({}));
     if (!response.ok || !result.ok) throw new Error('Telegram did not accept the lead notification.');
+    console.log('Telegram accepted the lead notification.');
   }
 };
